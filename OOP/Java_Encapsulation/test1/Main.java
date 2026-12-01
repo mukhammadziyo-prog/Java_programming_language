@@ -12,7 +12,17 @@ public class Main {
 
         System.out.println("\n --- 2. Deposit ---");
         wallet.deposit(-5000);
-        
+        wallet.deposit(500000);
 
+        System.out.println("\n--- 3. (Withdraw) ---");
+        wallet.withdraw(23000 , "0944");
+        wallet.withdraw(700000 , "0909");
+        wallet.withdraw(300000 , "0909");
+
+        System.out.println("\n --- 4. Change (Pin-Code) ---");
+        wallet.changePinCode("7755" , "4444");
+        wallet.changePinCode("0909" , "7529");
+
+        wallet.withdraw(10000 , "7529");
     }
 }

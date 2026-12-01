@@ -48,7 +48,7 @@ public class DigitalWallet {
     public void changePinCode(String oldPin , String newPin) {
         if(this.pinCode.equals(oldPin) && newPin != null && newPin.length() == 4) {
             this.pinCode = newPin;
-            System.out.println("Pin Code has been changed successfully");
+            System.out.println("Pin Code has been changed successfully.");
         } else {
             System.out.println("Incorrect! The old Pin Code was wrong or the new Pin Code is not 4 digits");
         }
