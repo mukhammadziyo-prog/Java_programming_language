@@ -1,10 +1,10 @@
 package Java_Encapsulation.test1;
 
 public class DigitalWallet {
-    String ownerName;
-    String cardNumber;
-    double balance;
-    String pinCode;
+    private String ownerName;
+    private String cardNumber;
+    private double balance;
+    private String pinCode;
 
     public DigitalWallet(String ownerName , String cardNumber , String pinCode){
         this.ownerName = ownerName;
@@ -21,7 +21,7 @@ public class DigitalWallet {
         return this.ownerName;
     }
 
-    double getBalance(){
+    public double getBalance(){
         return this.balance;
     }
 
