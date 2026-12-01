@@ -64,5 +64,17 @@ public class DigitalWallet {
         }
     }
 
+    public void withdraw(double amount , String enteredPin){
+        if(!this.pinCode.equals(enteredPin)) {
+            System.out.println("Incorrect Password");
+        } else if(amount <= 0){
+            System.out.println("Incorrect! The withdraw amount must be more that zero");
+        } else if(this.balance < amount){
+            System.out.println("Incorrect! Insufficient funds in the account");
+        } else {
+            this.balance -= amount;
+            System.out.println(amount + " SO'M withdrawn. The current balance is " + this.balance);
+        }
+    }
     
 }
