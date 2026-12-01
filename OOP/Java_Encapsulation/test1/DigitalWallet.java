@@ -36,5 +36,33 @@ public class DigitalWallet {
         return firstfour + " **** **** " + lastFour;
     }
 
+    public void setOwnerName(String newName){
+        if(newName != null && !newName.trim().isEmpty()){
+            this.ownerName = newName;
+            System.out.println("Name has been changed successfully");
+        } else {
+            System.out.println("Incorrect! New name cannot be empty");
+        }
+    }
+
+    public void changePinCode(String oldPin , String newPin) {
+        if(this.pinCode.equals(oldPin) && newPin != null && newPin.length() == 4) {
+            this.pinCode = newPin;
+            System.out.println("Pin Code has been changed successfully");
+        } else {
+            System.out.println("Incorrect! The old Pin Code was wrong or the new Pin Code is not 4 digits");
+        }
+
+    }
+
+    public void deposit(double amount){
+        if(amount > 0){
+            this.balance += amount;
+            System.out.println(amount + " SO'M added. The current balance is " + this.balance);
+        } else {
+            System.out.println("Incorrect! The amount cannot be less than zero");
+        }
+    }
+
     
 }
