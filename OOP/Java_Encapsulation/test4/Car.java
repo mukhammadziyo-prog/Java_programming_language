@@ -27,14 +27,14 @@ public class Car {
     }
 
     public double getPrice(){
-        return price;
+            return price;
     }
     public void setPrice(double newPrice){
         this.price = newPrice;
     }
 
     public void CarInfo(){
-        System.out.println("/n --- Car Info ---");
+        System.out.println("\n --- Car Info ---");
         System.out.println("Make: " + make);
         System.out.println("Model " + model);
         System.out.println("Year: " + year);
