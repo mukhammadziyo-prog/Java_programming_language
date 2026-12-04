@@ -26,4 +26,5 @@ public class Macbook {
         System.out.println("Capacity: " + capacity);
         System.out.println("Price: $" + price);
     }
+
 }
