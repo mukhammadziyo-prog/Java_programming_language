@@ -1,12 +1,21 @@
 package Extends;
 
-public class Redmi extends Macbook{
+public class Redmi extends Device{
 
-    public Redmi(String model , int capacity , double price , boolean isWorking){
-        super(model , capacity , price , isWorking);
+    public Redmi(String model , int capacity , double price , boolean isWorking , boolean isNew){
+        super(model , capacity , price , isWorking , isNew);
     }
 
     public void redmiInfo(){
-        super.macbookInfo();
+        super.deviceInfo();
+    }
+
+@Override
+    void phoneStatus(){
+        if(isNew){
+            System.out.println(model + " is New (Never Used Before)");
+        } else {
+            System.out.println(model + " is Not New (Used Before By Another User)");
+        }
     }
 }

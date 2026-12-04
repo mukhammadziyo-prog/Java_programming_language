@@ -5,19 +5,56 @@ public class Main{
     public static void main(String[] args){
         Scanner scanner = new Scanner(System.in);
 
-        Macbook macbook1 = new Macbook("MacBook Pro (M6) " , 99 ,2700.0 ,  false);
-        Phone phone1 = new Phone("iphone 18" , 100 , 1550.0 ,false);
-        Redmi redmi1 = new Redmi("Redmi Note 17 Pro" , 100 , 400 , true);
+        Macbook macbook1 = new Macbook("MacBook Pro (M6)" , 99 ,2700.0 ,  false , true);
+        Phone phone1 = new Phone("iphone 18" , 95 , 1550.0 ,true , false);
+        Redmi redmi1 = new Redmi("Redmi Note 17 Pro" , 88 , 400 , true , false);
 
-        macbook1.macbookInfo();
-        macbook1.status();
+        System.out.println("--- Welcome To MacBro ---");
 
-        phone1.phoneInfo();
-        phone1.status();
+        boolean isRunning = true;
+        while(isRunning) {
+        System.out.println("\n-- Choose your Device --");
+        System.out.println("1. MacBook");
+        System.out.println("2. IPhone");
+        System.out.println("3. Redmi");
+        System.out.println("0. Exit");
+        System.out.print("Enter your choice: ");
 
-        redmi1.redmiInfo();
-        redmi1.status();
+        int choice = scanner.nextInt();
 
+        switch (choice) {
+
+            case 1:
+                macbook1.macbookInfo();
+                macbook1.status();
+                macbook1.phoneStatus();
+
+                break;
+
+            case 2:
+                phone1.phoneInfo();
+                phone1.status();
+                phone1.phoneStatus();
+
+                break;
+
+            case 3:
+                redmi1.redmiInfo();
+                redmi1.status();
+                redmi1.phoneStatus();
+
+                break;
+
+            case 0:
+                System.out.println("Exiting... Thank you for visiting MacBro!");
+                System.out.println("Bye Bye!");
+                isRunning = false;
+                break;
+
+            default:
+                System.out.println("Invalid choice, please enter a valid number!");
+            }
+        }
         scanner.close();
     }
 

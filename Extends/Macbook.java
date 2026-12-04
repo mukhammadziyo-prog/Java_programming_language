@@ -1,30 +1,22 @@
 package Extends;
-public class Macbook {
-    protected String model;
-    protected int capacity;
-    protected double price;
-    protected boolean isWorking;
 
-    public Macbook(String model , int capacity , double price ,boolean isWorking){
-        this.model = model;
-        this.capacity = capacity;
-        this.price = price;
-        this.isWorking = isWorking;
-    }
-
-    public void status(){
-        if(isWorking){
-            System.out.println("Status: Active");
-        } else {
-            System.out.println("Status: Non-Active");
-        }
+public class Macbook extends Device {
+    public Macbook(String model , int capacity , double price , boolean isWorking , boolean isNew){
+        super(model , capacity , price , isWorking , isNew);
     }
 
     public void macbookInfo(){
-        System.out.println("\n --- MacBook Info ---");
-        System.out.println("Model: " + model);
-        System.out.println("Capacity: " + capacity);
-        System.out.println("Price: $" + price);
+        super.deviceInfo();
     }
+
+    @Override
+    void phoneStatus(){
+        if(isNew){
+            System.out.println(model + " is New (Never Used Before)");
+        } else {
+            System.out.println(model + " is Not New (Used Before By Another User)");
+        }
+    }
+
 
 }

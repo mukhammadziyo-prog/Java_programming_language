@@ -1,12 +1,21 @@
 package Extends;
 
-public class Phone extends Macbook {
-    public Phone(String model , int capacity , double price, boolean isWorking){
-        super(model, capacity , price ,  isWorking);
+public class Phone extends Device {
+    public Phone(String model , int capacity , double price, boolean isWorking , boolean isNew){
+        super(model, capacity , price ,  isWorking , isNew);
     }
 
     public void phoneInfo(){
-        super.macbookInfo();
+        super.deviceInfo();
+    }
+
+    @Override
+    void phoneStatus(){
+        if(isNew){
+            System.out.println(model + " is New (Never Used Before)");
+        } else {
+            System.out.println(model + " is Not New (Used Before By Another User)");
+        }
     }
 
 }
