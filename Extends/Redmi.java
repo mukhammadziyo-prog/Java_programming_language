@@ -6,7 +6,7 @@ public class Redmi extends Macbook{
         super(model , capacity , price , isWorking);
     }
 
-    public void redmiInfo() {
+    public void redmiInfo(){
         super.macbookInfo();
     }
 }

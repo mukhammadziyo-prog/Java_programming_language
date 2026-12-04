@@ -6,10 +6,7 @@ public class Phone extends Macbook {
     }
 
     public void phoneInfo(){
-        System.out.println("\n --- Phone Info ---");
-        System.out.println("Model: " + model);
-        System.out.println("Capacity: " + capacity);
-        System.out.println("Price: $" + price);
+        super.macbookInfo();
     }
 
 }
