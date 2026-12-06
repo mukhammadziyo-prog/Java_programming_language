@@ -24,7 +24,7 @@ public abstract class Device {
         }
     }
 
-    abstract void phoneStatus();
+    abstract void deviceStatus();
 
 
     public void deviceInfo() {
