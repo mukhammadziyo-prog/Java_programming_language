@@ -63,7 +63,7 @@ public abstract class MakeDevice {
 
         Main.scanner.nextLine();
     }
-    abstract void deviceStatus(); //this method is going to add to the main method after makePhoneInfo
+    public abstract void deviceStatus(); //this method is going to add to the main method after makePhoneInfo
 
     public void showMakePhoneInfo(){
         System.out.println("\n ---- Your  " + model + "  is Ready ----");
