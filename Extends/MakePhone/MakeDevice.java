@@ -66,7 +66,7 @@ public abstract class MakeDevice {
     public abstract void deviceStatus(); //this method is going to add to the main method after makePhoneInfo
 
     public void showMakePhoneInfo(){
-        System.out.println("\n ---- Your  " + model + "  is Ready ----");
+        System.out.println("\n ---- Your  " + model + " is Ready ----");
         System.out.println("\n --- Device Info ---");
         System.out.println("Model: " + model);
         System.out.println("Capacity: " + capacity + "%");
