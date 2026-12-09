@@ -1,5 +1,4 @@
 package Extends.MakePhone;
-import Extends.Main;
 
 public class Pocco extends MakeDevice{
 
@@ -14,7 +13,6 @@ public class Pocco extends MakeDevice{
     }
 
 
-
     @Override
     public void deviceStatus(){
         if(isWorking) {
@@ -24,9 +22,9 @@ public class Pocco extends MakeDevice{
         }
 
         if(isNew) {
-            System.out.println("Your Phone is New");
+            System.out.println("Status: Your Phone is New");
         } else {
-            System.out.println("Your Phone is Not New");
+            System.out.println("Status: Your Phone is Not New");
         }
     }
 }
