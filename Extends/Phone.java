@@ -10,7 +10,7 @@ public class Phone extends Device {
     }
 
     @Override
-    void phoneStatus(){
+    void deviceStatus(){
         if(isNew){
             System.out.println(model + " is New (Never Used Before)");
         } else {
