@@ -34,7 +34,7 @@ public class ConstructorOverloading {
         }
     }
 
-class Main {
+class Mainn {
     public static void main(String[] args) {
         // 3-konstruktor (Default)
         ConstructorOverloading myObj1 = new ConstructorOverloading();
