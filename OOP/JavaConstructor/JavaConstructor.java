@@ -24,7 +24,7 @@ public class JavaConstructor {
             System.out.println(id1.name + " is " + id1.age + " years old.He is not an Adult.");
         }
 
-        if(id1.isStudent == true){
+        if(id1.isStudent){
             System.out.println(id1.name + " is Student");
         } else {
             System.out.println(id1.name + " is not Student");
