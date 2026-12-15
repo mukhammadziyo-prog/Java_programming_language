@@ -2,11 +2,12 @@ package Java_Polymorphism.Project3;
 
 public class Main{
     public static void main(String[] args){
-        Payment payment = new Payment(200000);
+        CardPayment payment = new CardPayment(200000 , "8600123456781234");
 
-        payment.applyDiscount(10);
+        payment.applyDiscount(4);
 
-        payment.applyDiscount(3000.0);
+        payment.processPayment();
+
 
 
     }
