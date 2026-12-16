@@ -9,7 +9,9 @@ public class Student extends Person {
 
         this.gpa = gpa;
     }
-    public void gpa(){
+    public void showInfo(){
+        System.out.println("Student name: " + super.name);
+        System.out.println("Student age: " + super.age);
         System.out.println("Student Gpa: " + this.gpa);
     }
 }
