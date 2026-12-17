@@ -1,8 +1,8 @@
 package Java_super.test1;
 
 public class Car extends Vehicle implements Drivable{
-    public Car(String make ,String model , int speed , boolean isRunning){
-        super(make , model , speed , isRunning);
+    public Car(String make ,String model , int maxSpeed , boolean isRunning){
+        super(make , model , maxSpeed , isRunning);
     }
 
     @Override
