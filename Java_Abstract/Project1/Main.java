@@ -51,7 +51,17 @@ class Car extends Vehicle {
 public class Main {
     public static void main(String[] args){
         Car car1 = new Car("Ford","Mustang" , 2026 , false , "Black" );
+        Car car2 = new Car("Bugatti" , "Chiron" , 2022 , true , "White");
+
         car1.showCarInfo();
         car1.startEngine();
+
+        System.out.println("--------------------------------");
+
+        car2.showCarInfo();
+        car2.startEngine();
+
+
+
     }
 }
