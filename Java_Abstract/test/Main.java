@@ -58,5 +58,11 @@ class LivingRoom extends Room implements getLight{
 }
 
 
+public class Main {
+    public static void main(String[] args){
+
+    }
+}
+
 
 
