@@ -49,9 +49,9 @@ abstract class Room implements getLight {
 }
 
 class LivingRoom extends Room {
-    private String livingRoomItem1;
-    private String livingRoomItem2;
-    private String livingRoomItem3;
+    private final String livingRoomItem1;
+    private final String livingRoomItem2;
+    private final String livingRoomItem3;
 
     public LivingRoom(String roomName, String livingRoomItem1, String livingRoomItem2, String livingRoomItem3) {
         super(roomName);
@@ -69,9 +69,9 @@ class LivingRoom extends Room {
 }
 
 class Kitchen extends Room {
-    private String kitchenItem1;
-    private String kitchenItem2;
-    private String kitchenItem3;
+    private final String kitchenItem1;
+    private final String kitchenItem2;
+    private final String kitchenItem3;
 
     public Kitchen(String roomName, String kitchenItem1, String kitchenItem2, String kitchenItem3) {
         super(roomName);
@@ -89,11 +89,11 @@ class Kitchen extends Room {
 }
 
 class Bedroom extends Room implements getLight{
-    private String bedroomItem1;
-    private String bedroomItem2;
-    private String bedroomItem3;
-    private String bedroomItem4;
-    private String bedroomItem5;
+    private final String bedroomItem1;
+    private final String bedroomItem2;
+    private final String bedroomItem3;
+    private final String bedroomItem4;
+    private final String bedroomItem5;
 
     public Bedroom(String roomName , String bedroomItem1 , String bedroomItem2 , String bedroomItem3 , String bedroomItem4 , String bedroomItem5){
         super(roomName);
@@ -103,6 +103,24 @@ class Bedroom extends Room implements getLight{
         this.bedroomItem4 = bedroomItem4;
         this.bedroomItem5 = bedroomItem5;
     }
+
+    @Override
+    public void showRoomInfo(){
+        System.out.println("Room: " + this.roomName);
+        System.out.println("---------------------------");
+    }
+
+
+
+    @Override
+    public void enterHomeItems(){
+        System.out.println("Home item 1: " + this.bedroomItem1);
+        System.out.println("Home item 2: " + this.bedroomItem2);
+        System.out.println("Home item 3: " + this.bedroomItem3);
+        System.out.println("Home item 4: " + this.bedroomItem4);
+        System.out.println("Home item 5: " + this.bedroomItem5);
+    }
+
 
 
 
@@ -125,6 +143,13 @@ public class Main {
         kitchen.enterHomeItems();
         kitchen.turnOnLight();       // Yoqamiz
         kitchen.turnOffLight();      // O'chiramiz -> false qaytaradi
-        kitchen.isLightOn();         // OFF
+        kitchen.isLightOn();    // OFF
+
+        Bedroom bedroom = new Bedroom("Bedroom", "Bed" , "Mattress" , "Desk" , "Wardrobe","Bookshelf");
+        bedroom.showRoomInfo();
+        bedroom.enterHomeItems();
+        bedroom.turnOnLight();
+        bedroom.turnOffLight();
+        bedroom.isLightOn();
     }
 }
