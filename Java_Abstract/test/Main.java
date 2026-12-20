@@ -18,7 +18,7 @@ class LivingRoom extends Room implements getLight{
     private String livingRoonItem2;
     private String livingRoonItem3;
 
-    private boolean light;
+    private boolean light = false;
     public LivingRoom(String roomName , String livingRoonItem1 , String livingRoonItem2 , String livingRoonItem3){
         super(roomName);
         this.livingRoonItem1 = livingRoonItem1;
@@ -36,11 +36,11 @@ class LivingRoom extends Room implements getLight{
         return light = false;
     }
 
-    public String isLightOn(){
+    public void isLightOn(){
         if(light){
-            return roomName+ "'s light is ONN";
+            System.out.println(roomName+ "'s light is ONN");
         } else {
-            return roomName+ "'s light is OFF";
+            System.out.println(roomName+ "'s light is OFF");
         }
     }
 
@@ -48,6 +48,7 @@ class LivingRoom extends Room implements getLight{
     @Override
     public void showRoomInfo(){
         System.out.println("Room: " + this.roomName);
+        System.out.println("---------------------------");
     }
     @Override
     public void enterHomeItems(){
@@ -60,7 +61,13 @@ class LivingRoom extends Room implements getLight{
 
 public class Main {
     public static void main(String[] args){
+        LivingRoom livingRoom = new LivingRoom("Living Room" , "Sofa" , "Television" , "Piano" );
 
+        livingRoom.showRoomInfo();
+        livingRoom.enterHomeItems();
+        livingRoom.isLightOn();
+        livingRoom.turnOffLight();
+        livingRoom.isLightOn();
     }
 }
 
