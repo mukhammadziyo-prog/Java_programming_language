@@ -88,6 +88,26 @@ class Kitchen extends Room {
     }
 }
 
+class Bedroom extends Room implements getLight{
+    private String bedroomItem1;
+    private String bedroomItem2;
+    private String bedroomItem3;
+    private String bedroomItem4;
+    private String bedroomItem5;
+
+    public Bedroom(String roomName , String bedroomItem1 , String bedroomItem2 , String bedroomItem3 , String bedroomItem4 , String bedroomItem5){
+        super(roomName);
+        this.bedroomItem1 = bedroomItem1;
+        this.bedroomItem2 = bedroomItem2;
+        this.bedroomItem3 = bedroomItem3;
+        this.bedroomItem4 = bedroomItem4;
+        this.bedroomItem5 = bedroomItem5;
+    }
+
+
+
+}
+
 public class Main {
     public static void main(String[] args) {
         LivingRoom livingRoom = new LivingRoom("Living Room", "Sofa", "Television", "Piano");
