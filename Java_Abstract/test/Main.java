@@ -52,22 +52,32 @@ class LivingRoom extends Room implements getLight{
     }
     @Override
     public void enterHomeItems(){
-        System.out.println("Home item 1: " + this.livingRoonItem1);
+        System.out.println("SHome item 1: " + this.livingRoonItem1);
         System.out.println("Home item 2: " + this.livingRoonItem2);
         System.out.println("Home item 3: " + this.livingRoonItem3);
     }
 }
 
+class Kitchen extends Room implemets getLight{
+    private String kitchenItem1;
+    private String kitchenItem2;
+    private String kitchenItem3;
+    public Kitchen(String roomName , String kitchenItem1 , String kitchenItem2 , String kitchenItem3){
+        super(roomName);
+        this.kitchenItem1 = kitchenItem1;
+        this.kitchenItem2 = kitchenItem2;
+        this.kitchenItem3 = kitchenItem3;
+    }
+
+
+}
 
 public class Main {
     public static void main(String[] args){
         LivingRoom livingRoom = new LivingRoom("Living Room" , "Sofa" , "Television" , "Piano" );
 
-        livingRoom.showRoomInfo();
-        livingRoom.enterHomeItems();
-        livingRoom.isLightOn();
-        livingRoom.turnOffLight();
-        livingRoom.isLightOn();
+
+
     }
 }
 
