@@ -48,16 +48,51 @@ abstract class Room implements getLight {
     abstract void enterHomeItems();
 }
 
+class PrayerRoom extends Room implements getLight{
+    private final String prayerRoomItem1;
+    private final String prayerRoomItem2;
+    private final String prayerRoomItem3;
+    private final String prayerRoomItem4;
+    private final String prayerRoomItem5;
+
+    public PrayerRoom(String roomName , String prayerRoomItem1 , String prayerRoomItem2 , String prayerRoomItem3 , String prayerRoomItem4 , String prayerRoomItem5){
+        super(roomName);
+        this.prayerRoomItem1 = prayerRoomItem1;
+        this.prayerRoomItem2 = prayerRoomItem2;
+        this.prayerRoomItem3 = prayerRoomItem3;
+        this.prayerRoomItem4 = prayerRoomItem4;
+        this.prayerRoomItem5 = prayerRoomItem5;
+    }
+
+    @Override
+    public void showRoomInfo(){
+        System.out.println("Room: " + this.roomName);
+    }
+
+    @Override
+    public void enterHomeItems(){
+        System.out.println("Home item 1: " + this.prayerRoomItem1);
+        System.out.println("Home item 2: " + this.prayerRoomItem2);
+        System.out.println("Home item 3: " + this.prayerRoomItem3);
+        System.out.println("Home item 4: " + this.prayerRoomItem4);
+        System.out.println("Home item 5: " + this.prayerRoomItem5);
+    }
+
+}
+
 class LivingRoom extends Room {
     private final String livingRoomItem1;
     private final String livingRoomItem2;
     private final String livingRoomItem3;
+    private final String livingRoomItem4;
 
-    public LivingRoom(String roomName, String livingRoomItem1, String livingRoomItem2, String livingRoomItem3) {
+    public LivingRoom(String roomName, String livingRoomItem1, String livingRoomItem2, String livingRoomItem3 , String livingRoomItem4) {
         super(roomName);
         this.livingRoomItem1 = livingRoomItem1;
         this.livingRoomItem2 = livingRoomItem2;
         this.livingRoomItem3 = livingRoomItem3;
+        this.livingRoomItem4 = livingRoomItem4;
+
     }
 
     @Override
@@ -65,6 +100,7 @@ class LivingRoom extends Room {
         System.out.println("Home item 1: " + this.livingRoomItem1);
         System.out.println("Home item 2: " + this.livingRoomItem2);
         System.out.println("Home item 3: " + this.livingRoomItem3);
+        System.out.println("Home item 4: " + this.livingRoomItem4);
     }
 }
 
@@ -128,7 +164,7 @@ class Bedroom extends Room implements getLight{
 
 public class Main {
     public static void main(String[] args) {
-        LivingRoom livingRoom = new LivingRoom("Living Room", "Sofa", "Television", "Piano");
+        LivingRoom livingRoom = new LivingRoom("Living Room", "Sofa", "Television", "Piano" , "FirePlace");
         livingRoom.showRoomInfo();
         livingRoom.enterHomeItems();
         livingRoom.isLightOn();      // OFF
@@ -151,5 +187,7 @@ public class Main {
         bedroom.turnOnLight();
         bedroom.turnOffLight();
         bedroom.isLightOn();
+
+
     }
 }
