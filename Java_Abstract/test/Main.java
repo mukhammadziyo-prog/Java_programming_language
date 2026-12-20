@@ -1,85 +1,110 @@
 package Java_Abstract.test;
 
-abstract class Room{
+abstract class Room implements getLight {
     protected String roomName;
+    protected boolean light = false; // Dastlab chiroq o'chiq
 
-    public Room(String roomName){
+    public Room(String roomName) {
         this.roomName = roomName;
     }
 
-    abstract void enterHomeItems();
-
-
-}
-
-class LivingRoom extends Room implements getLight{
-
-    private String livingRoonItem1;
-    private String livingRoonItem2;
-    private String livingRoonItem3;
-
-    private boolean light = false;
-    public LivingRoom(String roomName , String livingRoonItem1 , String livingRoonItem2 , String livingRoonItem3){
-        super(roomName);
-        this.livingRoonItem1 = livingRoonItem1;
-        this.livingRoonItem2 = livingRoonItem2;
-        this.livingRoonItem3 = livingRoonItem3;
-    }
-
     @Override
-    public boolean turnOnLight(){
-        return light = true;
-    }
-
-    @Override
-    public boolean turnOffLight(){
-        return light = false;
-    }
-
-    public void isLightOn(){
-        if(light){
-            System.out.println(roomName+ "'s light is ONN");
+    public boolean turnOnLight() {
+        if (!light) {
+            light = true;
+            System.out.println(roomName + "'s light is turned ON.");
         } else {
-            System.out.println(roomName+ "'s light is OFF");
+            System.out.println(roomName + "'s light is ALREADY ON.");
+        }
+        return light;
+    }
+
+    @Override
+    public boolean turnOffLight() {
+        if (light) {
+            light = false;
+            System.out.println(roomName + "'s light is turned OFF.");
+        } else {
+            System.out.println(roomName + "'s light is ALREADY OFF.");
+        }
+        return light;
+    }
+
+    // Chiroqning joriy holatini tekshirish metodi
+    public void isLightOn() {
+        if (light) {
+            System.out.println("Status: " + roomName + "'s light is ON");
+        } else {
+            System.out.println("Status: " + roomName + "'s light is OFF");
         }
     }
 
-
     @Override
-    public void showRoomInfo(){
+    public void showRoomInfo() {
         System.out.println("Room: " + this.roomName);
         System.out.println("---------------------------");
     }
+
+    abstract void enterHomeItems();
+}
+
+class LivingRoom extends Room {
+    private String livingRoomItem1;
+    private String livingRoomItem2;
+    private String livingRoomItem3;
+
+    public LivingRoom(String roomName, String livingRoomItem1, String livingRoomItem2, String livingRoomItem3) {
+        super(roomName);
+        this.livingRoomItem1 = livingRoomItem1;
+        this.livingRoomItem2 = livingRoomItem2;
+        this.livingRoomItem3 = livingRoomItem3;
+    }
+
     @Override
-    public void enterHomeItems(){
-        System.out.println("SHome item 1: " + this.livingRoonItem1);
-        System.out.println("Home item 2: " + this.livingRoonItem2);
-        System.out.println("Home item 3: " + this.livingRoonItem3);
+    public void enterHomeItems() {
+        System.out.println("Home item 1: " + this.livingRoomItem1);
+        System.out.println("Home item 2: " + this.livingRoomItem2);
+        System.out.println("Home item 3: " + this.livingRoomItem3);
     }
 }
 
-class Kitchen extends Room implemets getLight{
+class Kitchen extends Room {
     private String kitchenItem1;
     private String kitchenItem2;
     private String kitchenItem3;
-    public Kitchen(String roomName , String kitchenItem1 , String kitchenItem2 , String kitchenItem3){
+
+    public Kitchen(String roomName, String kitchenItem1, String kitchenItem2, String kitchenItem3) {
         super(roomName);
         this.kitchenItem1 = kitchenItem1;
         this.kitchenItem2 = kitchenItem2;
         this.kitchenItem3 = kitchenItem3;
     }
 
-
-}
-
-public class Main {
-    public static void main(String[] args){
-        LivingRoom livingRoom = new LivingRoom("Living Room" , "Sofa" , "Television" , "Piano" );
-
-
-
+    @Override
+    public void enterHomeItems() {
+        System.out.println("Kitchen item 1: " + this.kitchenItem1);
+        System.out.println("Kitchen item 2: " + this.kitchenItem2);
+        System.out.println("Kitchen item 3: " + this.kitchenItem3);
     }
 }
 
+public class Main {
+    public static void main(String[] args) {
+        LivingRoom livingRoom = new LivingRoom("Living Room", "Sofa", "Television", "Piano");
+        livingRoom.showRoomInfo();
+        livingRoom.enterHomeItems();
+        livingRoom.isLightOn();      // OFF
+        livingRoom.turnOnLight();    // Yoqamiz -> true qaytaradi
+        livingRoom.turnOnLight();    // Yana bossak -> ALREADY ON deydi
+        livingRoom.isLightOn();      // ON
 
+        System.out.println();
 
+        Kitchen kitchen = new Kitchen("Kitchen", "Fridge", "Microwave", "Table");
+        kitchen.showRoomInfo();
+        kitchen.enterHomeItems();
+        kitchen.turnOnLight();       // Yoqamiz
+        kitchen.turnOffLight();      // O'chiramiz -> false qaytaradi
+        kitchen.isLightOn();         // OFF
+    }
+}
