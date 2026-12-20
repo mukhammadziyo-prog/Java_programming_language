@@ -41,6 +41,7 @@ abstract class Room implements getLight {
 
     @Override
     public void showRoomInfo() {
+        System.out.println("---------------------------");
         System.out.println("Room: " + this.roomName);
         System.out.println("---------------------------");
     }
@@ -66,7 +67,9 @@ class PrayerRoom extends Room implements getLight{
 
     @Override
     public void showRoomInfo(){
+        System.out.println("---------------------------");
         System.out.println("Room: " + this.roomName);
+        System.out.println("---------------------------");
     }
 
     @Override
@@ -142,6 +145,7 @@ class Bedroom extends Room implements getLight{
 
     @Override
     public void showRoomInfo(){
+        System.out.println("---------------------------");
         System.out.println("Room: " + this.roomName);
         System.out.println("---------------------------");
     }
@@ -172,7 +176,6 @@ public class Main {
         livingRoom.turnOnLight();    // Yana bossak -> ALREADY ON deydi
         livingRoom.isLightOn();      // ON
 
-        System.out.println();
 
         Kitchen kitchen = new Kitchen("Kitchen", "Fridge", "Microwave", "Table");
         kitchen.showRoomInfo();
@@ -188,6 +191,11 @@ public class Main {
         bedroom.turnOffLight();
         bedroom.isLightOn();
 
-
+        PrayerRoom prayerRoom = new PrayerRoom("PRAYER ROOM", "Quran" , "Prayer rugs" , "Elevated storage" , "Dedicated prayer attire" , "Qibla indicator");
+        prayerRoom.showRoomInfo();
+        prayerRoom.enterHomeItems();
+        prayerRoom.turnOnLight();
+        prayerRoom.turnOffLight();
+        prayerRoom.isLightOn();
     }
 }
