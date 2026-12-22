@@ -11,6 +11,7 @@ public class Main{
 
         Macbook macbook1 = new Macbook("MacBook Pro (M6)" , 99 ,2700.0 ,  false , true);
         Phone phone1 = new Phone("iphone 18" , 95 , 1550.0 ,true , false);
+        Phone phone2 = new Phone("Iphone 17" , 100 , 1490 , true , true);
         Redmi redmi1 = new Redmi("Redmi Note 17 Pro" , 96 , 400 , true , false);
         Xiaomi xiaomi1 = new Xiaomi("Xiaomi T7 Pro" , 100 , 700 , true , true);
 
