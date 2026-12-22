@@ -1,6 +1,6 @@
 package Extends;
 
-public class Redmi extends Device{
+public class Redmi extends Device implements DeviceInfo{
 
     public Redmi(String model , int capacity , double price , boolean isWorking , boolean isNew){
         super(model , capacity , price , isWorking , isNew);

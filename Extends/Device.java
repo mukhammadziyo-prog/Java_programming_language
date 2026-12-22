@@ -1,6 +1,6 @@
 package Extends;
 
-public abstract class Device {
+public abstract class Device implements DeviceInfo {
 
     protected String model;
     protected int capacity;
@@ -26,7 +26,7 @@ public abstract class Device {
 
     abstract void deviceStatus();
 
-
+    @Override
     public void deviceInfo() {
         System.out.println("\n --- Device Info ---");
         System.out.println("Model: " + model);

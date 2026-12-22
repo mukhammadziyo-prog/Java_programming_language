@@ -1,6 +1,6 @@
 package Extends;
 
-public class Xiaomi extends Device {
+public class Xiaomi extends Device implements DeviceInfo{
     public Xiaomi(String model , int capacity , double price , boolean isWorking , boolean isNew){
         super(model , capacity , price , isWorking , isNew);
     }

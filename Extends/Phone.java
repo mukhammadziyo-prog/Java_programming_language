@@ -1,6 +1,6 @@
 package Extends;
 
-public class Phone extends Device {
+public class Phone extends Device implements DeviceInfo {
     public Phone(String model , int capacity , double price, boolean isWorking , boolean isNew){
         super(model, capacity , price ,  isWorking , isNew);
     }

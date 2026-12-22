@@ -1,6 +1,6 @@
 package Extends.MakePhone;
 
-public class Apple extends  MakeDevice{
+public class Apple extends MakeDevice {
     public void enterAppleinfo(){
         super.enterPhoneInfo();
     }

@@ -1,6 +1,6 @@
 package Extends;
 
-public class Macbook extends Device {
+public class Macbook extends Device implements DeviceInfo {
     public Macbook(String model , int capacity , double price , boolean isWorking , boolean isNew){
         super(model , capacity , price , isWorking , isNew);
     }
